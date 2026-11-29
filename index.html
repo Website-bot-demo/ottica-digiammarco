@@ -372,42 +372,6 @@
 
 </head>
 <body>
-<div class="promo" id="promo" role="dialog" aria-modal="true" aria-labelledby="promo-title" aria-hidden="true">
-  <div class="promo-card">
-    <button type="button" class="promo-close" id="promo-close" aria-label="Chiudi">&times;</button>
-    <p class="promo-month" id="promo-month">Black Friday</p>
-    <div class="scratch" id="scratch">
-      <div class="scratch-prize">
-        <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i><i class="spark s5"></i>
-        <span class="shine"></span>
-        <div class="prize-in">
-          <h2 class="bf-badge" id="promo-title">Black Friday</h2>
-          <div class="offers">
-            <div class="offer">
-              <span class="pct">&minus;30%</span>
-              <span class="what">Montature</span>
-              <span class="sub">Vista e sole</span>
-            </div>
-            <div class="offer">
-              <span class="pct">&minus;20%</span>
-              <span class="what">Accessori</span>
-              <span class="sub">Tutta la linea</span>
-            </div>
-          </div>
-          <p class="scratch-text">Il codice sconto ti arriva <strong>via email</strong>.<br>Valido in negozio fino al 28 novembre.</p>
-        </div>
-      </div>
-      <canvas class="scratch-cover" id="scratch-cover" aria-hidden="true"></canvas>
-      <span class="prize-logo"><img src="img/logo.png" alt="Ottica Di Giammarco" width="388" height="232"></span>
-      <span class="scratch-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff" stroke="#1d2a5c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V10a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0v-5a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>
-    </div>
-    <button type="button" class="scratch-skip" id="scratch-skip">Scopri subito</button>
-    <div class="promo-cta" id="promo-cta" hidden>
-      <a class="btn primary" href="#iscriviti" id="promo-scrivi">Ricevilo via email</a>
-      <a class="btn ghost" href="tel:+39065593477">Chiamaci: 06 55 93 477</a>
-    </div>
-  </div>
-</div>
 
 <header id="hd">
   <div class="wrap">
@@ -560,18 +524,14 @@
 
   <section id="newsletter">
     <div class="wrap">
-      <p class="eyebrow">Black Friday</p>
-      <h2>Ricevi il tuo sconto</h2>
+      <p class="eyebrow">Newsletter</p>
+      <h2>Offerte e novità, prima degli altri</h2>
       <div class="nl-card">
-        <div class="nl-offers">
-          <div class="nl-offer"><span class="pct">&minus;30%</span><span class="what">Montature</span><span class="sub">Vista e sole</span></div>
-          <div class="nl-offer"><span class="pct">&minus;20%</span><span class="what">Accessori</span><span class="sub">Tutta la linea</span></div>
-        </div>
-        <p class="nl-valid">Valido in negozio fino al 28 novembre</p>
+        <p class="nl-valid" style="margin-top:0">Una email ogni tanto: promozioni riservate agli iscritti, nuove collezioni e il promemoria per il controllo della vista. Niente spam, ti cancelli quando vuoi.</p>
         <ol class="nl-steps">
           <li><span>1</span>Scrivi nome ed email</li>
           <li><span>2</span>Conferma dal link che ti mandiamo</li>
-          <li><span>3</span>Ricevi il codice sconto</li>
+          <li><span>3</span>Ricevi le offerte in anteprima</li>
         </ol>
       </div>
       <iframe class="nl-frame" id="iscriviti" src="https://5102c9c5.sibforms.com/v2/serve/MUIFAIoldY3AXHRMJYZkwN1E7t5b17VVc5HNrf_aRxIBBH9t7KvdhqpUrj_-wphnNyP-TUB9pn2j6O_Q7lwHdtHqF0TxkUudPRYlnb0v2ehDG5lxsSK_vZpqDABRs0VSzEWhWlu9F_Ni2eiA-xhtYtCEwGFlKVvVBqp3GKVbTPY51u5PqPEs-chQJCfHcQMXQel6fhWkJhP0MfAsXA==" title="Iscrizione alla newsletter dell'Ottica Di Giammarco" scrolling="auto"></iframe>
@@ -751,113 +711,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 </script>
 
-<script>
-/* Avviso del mese: per cambiarlo modifica il testo qui sopra e la data di scadenza qui sotto */
-(function () {
-  var PROMO_FINO_AL = '2026-11-28';
-  var promo = document.getElementById('promo');
-  var chiudi = document.getElementById('promo-close');
-  var box = document.getElementById('scratch');
-  var cover = document.getElementById('scratch-cover');
-  var salta = document.getElementById('scratch-skip');
-  var cta = document.getElementById('promo-cta');
-  var scrivi = document.getElementById('promo-scrivi');
-  if (!promo || !chiudi || !box || !cover || !salta || !cta || !scrivi) return;
-  if (new Date() > new Date(PROMO_FINO_AL + 'T23:59:59')) return;
-  if (location.hash === '#newsletter' || location.hash === '#iscriviti') return;
-  try { if (sessionStorage.getItem('promo-chiuso')) return; } catch (e) {}
-
-  var ctx = cover.getContext('2d');
-  var w = 0, h = 0, grattando = false, finito = false, mosse = 0;
-
-  function disegna() {
-    var r = box.getBoundingClientRect();
-    var dpr = window.devicePixelRatio || 1;
-    w = Math.round(r.width); h = Math.round(r.height);
-    cover.width = w * dpr; cover.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    var g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, '#c9ced9'); g.addColorStop(.5, '#e7eaf1'); g.addColorStop(1, '#b9bfcd');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(255, 255, 255, .35)'; ctx.lineWidth = 1;
-    for (var k = -h; k < w; k += 9) { ctx.beginPath(); ctx.moveTo(k, h); ctx.lineTo(k + h, 0); ctx.stroke(); }
-    ctx.fillStyle = 'rgba(29, 42, 92, .07)';
-    for (var i = 0; i < 260; i++) ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
-    ctx.strokeStyle = 'rgba(255, 255, 255, .85)'; ctx.lineWidth = 3; ctx.strokeRect(1.5, 1.5, w - 3, h - 3);
-    ctx.strokeStyle = 'rgba(29, 42, 92, .25)'; ctx.lineWidth = 1; ctx.strokeRect(5.5, 5.5, w - 11, h - 11);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#1d2a5c';
-    ctx.font = '400 29px "Instrument Serif", Georgia, serif';
-    ctx.fillText('Black Friday', w / 2, h * 0.40);
-    ctx.fillText('C’è un’offerta per te', w / 2, h * 0.40 + 32);
-    ctx.font = '700 13px Figtree, system-ui, sans-serif';
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
-    ctx.fillStyle = '#3a4a85';
-    ctx.fillText('GRATTA CON IL DITO', w / 2, h * 0.40 + 72);
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-  }
-
-  function scopri() {
-    if (finito) return;
-    finito = true; box.classList.add('done'); cta.hidden = false;
-    chiudi.focus();
-  }
-
-  function percentuale() {
-    var dpr = window.devicePixelRatio || 1, passo = 8, vuoti = 0, tot = 0;
-    var d = ctx.getImageData(0, 0, cover.width, cover.height).data;
-    for (var y = 0; y < cover.height; y += passo * dpr) {
-      for (var x = 0; x < cover.width; x += passo * dpr) {
-        tot++; if (d[(Math.floor(y) * cover.width + Math.floor(x)) * 4 + 3] < 40) vuoti++;
-      }
-    }
-    return vuoti / tot;
-  }
-
-  function gratta(e) {
-    var r = cover.getBoundingClientRect();
-    var x = e.clientX - r.left, y = e.clientY - r.top;
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath(); ctx.arc(x, y, 28, 0, Math.PI * 2); ctx.fill();
-    if (++mosse % 6 === 0 && percentuale() > .4) scopri();
-  }
-
-  cover.addEventListener('pointerdown', function (e) { grattando = true; box.classList.add('toccato'); cover.setPointerCapture(e.pointerId); gratta(e); });
-  cover.addEventListener('pointermove', function (e) { if (grattando && !finito) gratta(e); });
-  cover.addEventListener('pointerup', function () { grattando = false; });
-  cover.addEventListener('pointercancel', function () { grattando = false; });
-  salta.addEventListener('click', scopri);
-  scrivi.addEventListener('click', chiudiPromo);
-
-  var prima = null;
-  function apri() {
-    prima = document.activeElement;
-    promo.classList.add('open'); promo.setAttribute('aria-hidden', 'false');
-    disegna();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!mosse && !finito) disegna(); });
-    chiudi.focus();
-  }
-  function chiudiPromo() {
-    promo.classList.remove('open'); promo.setAttribute('aria-hidden', 'true');
-    try { sessionStorage.setItem('promo-chiuso', '1'); } catch (e) {}
-    if (prima && prima.focus) prima.focus();
-  }
-  chiudi.addEventListener('click', chiudiPromo);
-  promo.addEventListener('click', function (e) { if (e.target === promo) chiudiPromo(); });
-  document.addEventListener('keydown', function (e) {
-    if (!promo.classList.contains('open')) return;
-    if (e.key === 'Escape') chiudiPromo();
-    if (e.key === 'Tab') {
-      e.preventDefault();
-      var due = finito ? [chiudi].concat([].slice.call(cta.querySelectorAll('a'))) : [chiudi, salta];
-      var i = due.indexOf(document.activeElement);
-      due[(i + (e.shiftKey ? due.length - 1 : 1)) % due.length].focus();
-    }
-  });
-  setTimeout(apri, 1500);
-})();
-</script>
 
 <!-- Statistiche di visita Cloudflare: nessun cookie, nessun dato personale. -->
 <script src="chat.js" defer data-endpoint="https://assistente-clienti.agenzia-clienti.workers.dev/" data-site="otticadigiammarco.com" data-name="Ottica Di Giammarco" data-logo="img/logo.png" data-phone="06 55 93 477" data-color="#1d2a5c" data-accent="#d4a017" data-font='Figtree, system-ui, -apple-system, "Segoe UI", Arial, sans-serif' data-mobile-max="720" data-chips="Che orari fate?|Come prenoto un controllo della vista?|Applicate lenti a contatto?|Riparate occhiali?" data-note="Assistente automatico: per prezzi e appuntamenti chiama lo 06 55 93 477. Non scrivere dati sulla salute."></script>
