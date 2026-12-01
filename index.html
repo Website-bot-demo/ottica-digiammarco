@@ -12,6 +12,30 @@
   img{max-width:100%}
   [hidden]{display:none!important}
   :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+  /* Avviso chiusura straordinaria */
+  .avviso { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(20, 27, 51, .45); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+  .avviso.open { opacity: 1; visibility: visible; }
+  .avviso-card { position: relative; width: min(420px, 100%); background: #fff; border-radius: 20px; padding: 40px 28px 28px; text-align: center; box-shadow: 0 24px 60px rgba(20, 27, 51, .25); transform: translateY(14px); transition: transform .3s ease; }
+  .avviso.open .avviso-card { transform: none; }
+  .avviso-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--navy); font-size: 30px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .avviso-close:hover { background: var(--tint); }
+  .avviso-close:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .avviso-tag { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  .avviso-cal { width: 96px; margin: 0 auto 16px; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 20px rgba(29, 42, 92, .18); border: 1px solid var(--line); }
+  .avviso-cal b { display: block; background: var(--navy); color: #fff; font-size: 12px; letter-spacing: .18em; padding: 6px 0; text-transform: uppercase; }
+  .avviso-cal span { display: block; font-family: var(--display); font-size: 54px; line-height: 1; padding: 8px 0 10px; color: var(--navy); background: #fff; }
+  .avviso-card h2 { font-size: clamp(30px, 7vw, 38px); margin: 0 0 10px; }
+  .avviso-card p { color: var(--muted); margin: 0 auto 6px; max-width: 32ch; }
+  .avviso-card .avviso-ok { margin-top: 18px; width: 100%; }
+  .avviso-nl { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .avviso-nl a { color: var(--navy); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .avviso, .avviso-card { transition: none; } }
+
+  .nl-offer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  .nl-gift { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px; text-align: center; box-shadow: 0 6px 18px rgba(29, 42, 92, .07); }
+  .nl-gift b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(34px, 8vw, 44px); line-height: 1; color: var(--navy); }
+  .nl-gift span { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.35; color: var(--muted); }
 </style>
 <title>Ottica Di Giammarco</title>
 <style>
@@ -372,6 +396,17 @@
 
 </head>
 <body>
+<div class="avviso" id="avviso" role="dialog" aria-modal="true" aria-labelledby="avviso-title" aria-hidden="true">
+  <div class="avviso-card">
+    <button type="button" class="avviso-close" id="avviso-close" aria-label="Chiudi">&times;</button>
+    <p class="avviso-tag">Avviso</p>
+    <div class="avviso-cal" aria-hidden="true"><b>Dicembre</b><span>7</span></div>
+    <h2 id="avviso-title">Lunedì 7 dicembre siamo chiusi</h2>
+    <p>Ci rivediamo nei soliti orari. Per urgenze lasciaci un messaggio allo <strong>06 55 93 477</strong>.</p>
+    <button type="button" class="btn primary avviso-ok" id="avviso-ok">Ho capito</button>
+    <p class="avviso-nl">Intanto: <a href="#iscriviti" id="avviso-nl">iscriviti alla newsletter</a> e ricevi subito il tuo sconto di benvenuto.</p>
+  </div>
+</div>
 
 <header id="hd">
   <div class="wrap">
@@ -525,14 +560,18 @@
   <section id="newsletter">
     <div class="wrap">
       <p class="eyebrow">Newsletter</p>
-      <h2>Offerte e novità, prima degli altri</h2>
+      <h2>Iscriviti e ricevi subito il tuo sconto</h2>
       <div class="nl-card">
-        <p class="nl-valid" style="margin-top:0">Una email ogni tanto: promozioni riservate agli iscritti, nuove collezioni e il promemoria per il controllo della vista. Niente spam, ti cancelli quando vuoi.</p>
+        <div class="nl-offer">
+          <div class="nl-gift"><b>20%</b><span>di sconto<br>sugli accessori</span></div>
+          <div class="nl-gift"><b>2ª coppia</b><span>di lenti a un prezzo<br>più vantaggioso</span></div>
+        </div>
         <ol class="nl-steps">
           <li><span>1</span>Scrivi nome ed email</li>
           <li><span>2</span>Conferma dal link che ti mandiamo</li>
-          <li><span>3</span>Ricevi le offerte in anteprima</li>
+          <li><span>3</span>Ti compare subito il codice: mostralo in negozio</li>
         </ol>
+        <p class="nl-valid">Poi una email ogni tanto con offerte riservate e il promemoria per il controllo della vista. Niente spam, ti cancelli quando vuoi. Offerta di benvenuto valida fino al [da confermare], non cumulabile con altre promozioni [da confermare].</p>
       </div>
       <iframe class="nl-frame" id="iscriviti" src="https://5102c9c5.sibforms.com/v2/serve/MUIFAIoldY3AXHRMJYZkwN1E7t5b17VVc5HNrf_aRxIBBH9t7KvdhqpUrj_-wphnNyP-TUB9pn2j6O_Q7lwHdtHqF0TxkUudPRYlnb0v2ehDG5lxsSK_vZpqDABRs0VSzEWhWlu9F_Ni2eiA-xhtYtCEwGFlKVvVBqp3GKVbTPY51u5PqPEs-chQJCfHcQMXQel6fhWkJhP0MfAsXA==" title="Iscrizione alla newsletter dell'Ottica Di Giammarco" scrolling="auto"></iframe>
     </div>
@@ -632,6 +671,11 @@
   /* Orari: 0 = domenica. Fasce in minuti dalla mezzanotte. */
   var M = 60, MATT = [9 * M + 30, 13 * M], POM = [16 * M, 19 * M + 30];
   var ORARI = { 0: [], 1: [POM], 2: [MATT, POM], 3: [MATT, POM], 4: [MATT, POM], 5: [MATT, POM], 6: [MATT, POM] };
+  /* Chiusure straordinarie (data di Roma, AAAA-MM-GG) */
+  var CHIUSURE = { '2026-12-07': true };
+  var dataFmt = null;
+  try { dataFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }); } catch (err) { dataFmt = null; }
+  function oggiRoma() { try { return dataFmt ? dataFmt.format(new Date()) : ''; } catch (err) { return ''; } }
   var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
   var romeFmt = null;
   try { romeFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }); } catch (err) { romeFmt = null; }
@@ -649,11 +693,12 @@
   var boxes = document.querySelectorAll('[data-status]'), righe = document.querySelectorAll('.hours tr'), giorno = -1;
   function aggiorna() {
     var t = oraRoma(), aperto = false;
-    ORARI[t.d].forEach(function (f) { if (t.m >= f[0] && t.m < f[1]) { aperto = true; } });
+    var straord = !!CHIUSURE[oggiRoma()];
+    if (!straord) { ORARI[t.d].forEach(function (f) { if (t.m >= f[0] && t.m < f[1]) { aperto = true; } }); }
     for (var i = 0; i < boxes.length; i++) {
       boxes[i].classList.toggle('is-open', aperto);
       boxes[i].classList.toggle('is-closed', !aperto);
-      boxes[i].querySelector('[data-label]').textContent = aperto ? 'Aperto ora' : 'Chiuso ora';
+      boxes[i].querySelector('[data-label]').textContent = aperto ? 'Aperto ora' : (straord ? 'Chiuso oggi' : 'Chiuso ora');
     }
     if (t.d !== giorno) {
       giorno = t.d;
@@ -715,5 +760,24 @@
 <!-- Statistiche di visita Cloudflare: nessun cookie, nessun dato personale. -->
 <script src="chat.js" defer data-endpoint="https://assistente-clienti.agenzia-clienti.workers.dev/" data-site="otticadigiammarco.com" data-name="Ottica Di Giammarco" data-logo="img/logo.png" data-phone="06 55 93 477" data-color="#1d2a5c" data-accent="#d4a017" data-font='Figtree, system-ui, -apple-system, "Segoe UI", Arial, sans-serif' data-mobile-max="720" data-chips="Che orari fate?|Come prenoto un controllo della vista?|Applicate lenti a contatto?|Riparate occhiali?" data-note="Assistente automatico: per prezzi e appuntamenti chiama lo 06 55 93 477. Non scrivere dati sulla salute."></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4dbd1f003aa440d184706899d9700158"}'></script>
+<script>
+(function () {
+  /* Avviso chiusura: si vede fino a fine giornata del 7/12, poi sparisce da solo */
+  var FINO_AL = '2026-12-07T23:59:59+01:00';
+  var box = document.getElementById('avviso');
+  if (!box || new Date() > new Date(FINO_AL)) return;
+  if (location.hash === '#iscriviti') return; /* chi arriva dal QR va dritto al modulo */
+  try { if (sessionStorage.getItem('avviso-7dic')) return; } catch (e) {}
+  var last = null;
+  function apri() { last = document.activeElement; box.classList.add('open'); box.setAttribute('aria-hidden', 'false'); document.getElementById('avviso-ok').focus(); }
+  function chiudi() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); try { sessionStorage.setItem('avviso-7dic', '1'); } catch (e) {} if (last && last.focus) last.focus(); }
+  document.getElementById('avviso-close').addEventListener('click', chiudi);
+  document.getElementById('avviso-ok').addEventListener('click', chiudi);
+  document.getElementById('avviso-nl').addEventListener('click', chiudi);
+  box.addEventListener('click', function (e) { if (e.target === box) chiudi(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) chiudi(); });
+  setTimeout(apri, 900);
+})();
+</script>
 </body>
 </html>
