@@ -766,7 +766,7 @@
   var FINO_AL = '2026-12-07T23:59:59+01:00';
   var box = document.getElementById('avviso');
   if (!box || new Date() > new Date(FINO_AL)) return;
-  if (location.hash === '#iscriviti') return; /* chi arriva dal QR va dritto al modulo */
+  if (location.hash === '#iscriviti' || location.hash === '#newsletter') return; /* chi arriva dal QR va dritto alla newsletter */
   try { if (sessionStorage.getItem('avviso-7dic')) return; } catch (e) {}
   var last = null;
   function apri() { last = document.activeElement; box.classList.add('open'); box.setAttribute('aria-hidden', 'false'); document.getElementById('avviso-ok').focus(); }
