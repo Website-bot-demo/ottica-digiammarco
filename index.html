@@ -22,9 +22,9 @@
   .avviso-close:hover { background: var(--tint); }
   .avviso-close:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
   .avviso-tag { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
-  .avviso-cal { width: 96px; margin: 0 auto 16px; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 20px rgba(29, 42, 92, .18); border: 1px solid var(--line); }
+  .avviso-cal { width: 120px; margin: 0 auto 16px; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 20px rgba(29, 42, 92, .18); border: 1px solid var(--line); }
   .avviso-cal b { display: block; background: var(--navy); color: #fff; font-size: 12px; letter-spacing: .18em; padding: 6px 0; text-transform: uppercase; }
-  .avviso-cal span { display: block; font-family: var(--display); font-size: 54px; line-height: 1; padding: 8px 0 10px; color: var(--navy); background: #fff; }
+  .avviso-cal span { display: block; font-family: var(--display); font-size: 46px; line-height: 1; padding: 8px 0 10px; color: var(--navy); background: #fff; }
   .avviso-card h2 { font-size: clamp(30px, 7vw, 38px); margin: 0 0 10px; }
   .avviso-card p { color: var(--muted); margin: 0 auto 6px; max-width: 32ch; }
   .avviso-card .avviso-ok { margin-top: 18px; width: 100%; }
@@ -400,9 +400,9 @@
   <div class="avviso-card">
     <button type="button" class="avviso-close" id="avviso-close" aria-label="Chiudi">&times;</button>
     <p class="avviso-tag">Avviso</p>
-    <div class="avviso-cal" aria-hidden="true"><b>Dicembre</b><span>7</span></div>
-    <h2 id="avviso-title">Lunedì 7 dicembre siamo chiusi</h2>
-    <p>Ci rivediamo nei soliti orari. Per urgenze lasciaci un messaggio allo <strong>06 55 93 477</strong>.</p>
+    <div class="avviso-cal" aria-hidden="true"><b>Dicembre</b><span>7 · 8</span></div>
+    <h2 id="avviso-title">Lunedì 7 e martedì 8 dicembre siamo chiusi</h2>
+    <p>Ci rivediamo <strong>mercoledì 9 dicembre</strong> nei soliti orari. Per urgenze lasciaci un messaggio allo <strong>06 55 93 477</strong>.</p>
     <button type="button" class="btn primary avviso-ok" id="avviso-ok">Ho capito</button>
     <p class="avviso-nl">Intanto: <a href="#iscriviti" id="avviso-nl">iscriviti alla newsletter</a> e ricevi subito il tuo sconto di benvenuto.</p>
   </div>
@@ -571,7 +571,7 @@
           <li><span>2</span>Conferma dal link che ti mandiamo</li>
           <li><span>3</span>Ti compare subito il codice: mostralo in negozio</li>
         </ol>
-        <p class="nl-valid">Poi una email ogni tanto con offerte riservate e il promemoria per il controllo della vista. Niente spam, ti cancelli quando vuoi. L'offerta di benvenuto è per i nuovi iscritti.</p>
+        <p class="nl-valid">Riceverai email con offerte riservate per te.</p>
       </div>
       <iframe class="nl-frame" id="iscriviti" src="https://5102c9c5.sibforms.com/v2/serve/MUIFAIoldY3AXHRMJYZkwN1E7t5b17VVc5HNrf_aRxIBBH9t7KvdhqpUrj_-wphnNyP-TUB9pn2j6O_Q7lwHdtHqF0TxkUudPRYlnb0v2ehDG5lxsSK_vZpqDABRs0VSzEWhWlu9F_Ni2eiA-xhtYtCEwGFlKVvVBqp3GKVbTPY51u5PqPEs-chQJCfHcQMXQel6fhWkJhP0MfAsXA==" title="Iscrizione alla newsletter dell'Ottica Di Giammarco" scrolling="auto"></iframe>
     </div>
@@ -672,7 +672,7 @@
   var M = 60, MATT = [9 * M + 30, 13 * M], POM = [16 * M, 19 * M + 30];
   var ORARI = { 0: [], 1: [POM], 2: [MATT, POM], 3: [MATT, POM], 4: [MATT, POM], 5: [MATT, POM], 6: [MATT, POM] };
   /* Chiusure straordinarie (data di Roma, AAAA-MM-GG) */
-  var CHIUSURE = { '2026-12-07': true };
+  var CHIUSURE = { '2026-12-07': true, '2026-12-08': true };
   var dataFmt = null;
   try { dataFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }); } catch (err) { dataFmt = null; }
   function oggiRoma() { try { return dataFmt ? dataFmt.format(new Date()) : ''; } catch (err) { return ''; } }
@@ -763,14 +763,14 @@
 <script>
 (function () {
   /* Avviso chiusura: si vede fino a fine giornata del 7/12, poi sparisce da solo */
-  var FINO_AL = '2026-12-07T23:59:59+01:00';
+  var FINO_AL = '2026-12-08T23:59:59+01:00';
   var box = document.getElementById('avviso');
   if (!box || new Date() > new Date(FINO_AL)) return;
   if (location.hash === '#iscriviti' || location.hash === '#newsletter') return; /* chi arriva dal QR va dritto alla newsletter */
-  try { if (sessionStorage.getItem('avviso-7dic')) return; } catch (e) {}
+  try { if (sessionStorage.getItem('avviso-7-8dic')) return; } catch (e) {}
   var last = null;
   function apri() { last = document.activeElement; box.classList.add('open'); box.setAttribute('aria-hidden', 'false'); document.getElementById('avviso-ok').focus(); }
-  function chiudi() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); try { sessionStorage.setItem('avviso-7dic', '1'); } catch (e) {} if (last && last.focus) last.focus(); }
+  function chiudi() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); try { sessionStorage.setItem('avviso-7-8dic', '1'); } catch (e) {} if (last && last.focus) last.focus(); }
   document.getElementById('avviso-close').addEventListener('click', chiudi);
   document.getElementById('avviso-ok').addEventListener('click', chiudi);
   document.getElementById('avviso-nl').addEventListener('click', chiudi);
